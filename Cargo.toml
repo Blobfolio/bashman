@@ -77,11 +77,11 @@ utc2k = "0.21.*"
 write_atomic = "0.9.*"
 
 [dependencies.libdeflater]
-version = "=1.26.*"
+version = "1.27.*"
 features = [ "freestanding" ]
 
 [dependencies.semver]
-version = "=1.0.*"
+version = "1.0.*"
 features = [ "serde" ]
 
 [dependencies.serde]
