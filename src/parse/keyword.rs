@@ -4,7 +4,10 @@
 
 use crate::BashManError;
 use serde::de;
-use std::fmt;
+use std::{
+	fmt,
+	str::FromStr,
+};
 
 
 
@@ -28,7 +31,7 @@ impl<'de> de::Deserialize<'de> for KeyWord {
 	fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
 	where D: de::Deserializer<'de> {
 		let raw = <String>::deserialize(deserializer)?;
-		Self::try_from(raw.as_str()).map_err(|_| de::Error::custom("invalid keyword"))
+		raw.parse().map_err(|_| de::Error::custom("invalid keyword"))
 	}
 }
 
@@ -39,10 +42,10 @@ impl fmt::Display for KeyWord {
 	}
 }
 
-impl TryFrom<&str> for KeyWord {
-	type Error = BashManError;
+impl FromStr for KeyWord {
+	type Err = BashManError;
 
-	fn try_from(src: &str) -> Result<Self, Self::Error> {
+	fn from_str(src: &str) -> Result<Self, Self::Err> {
 		/// # Valid Bytes?
 		///
 		/// Returns true if there is a first byte, that byte is ASCII

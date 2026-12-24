@@ -179,8 +179,8 @@ impl fmt::Display for Man<'_> {
 	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
 		// Start with the header.
 		let now = Utc2k::now();
-		let full_name = self.parent_name.as_deref().map_or_else(
-			|| Cow::Borrowed(self.name.as_str()),
+		let full_name = self.parent_name.as_deref().map_or(
+			Cow::Borrowed(self.name.as_str()),
 			|p| Cow::Owned(format!("{p} {}", self.name)),
 		);
 		let full_cmd = self.parent_cmd.map_or(
