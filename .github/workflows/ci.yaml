@@ -48,18 +48,24 @@ jobs:
         cargo --version
         cargo clippy --version
 
-    - name: Build
+    - name: Build (Debug)
       run: |
         cargo build --bin cargo-bashman --target ${{ matrix.target }}
+
+    - name: Build (Release)
+      run: |
         cargo build --bin cargo-bashman --release --target ${{ matrix.target }}
 
     - name: Clippy
       run: |
         cargo clippy --release --target ${{ matrix.target }}
 
-    - name: Tests
+    - name: Tests (Debug)
       run: |
         cargo test --target ${{ matrix.target }}
+
+    - name: Tests (Release)
+      run: |
         cargo test --release --target ${{ matrix.target }}
 
     - name: Build (Vendored)
